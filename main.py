@@ -1,7 +1,8 @@
 """The Daily Solana Research Formula — entry writer.
 
 Writes one practical AI workflow formula for automating daily Solana
-market research and alerting to /output/entry.txt (UTF-8, 1-600 chars).
+market research and alerting to $MAKEFUN_OUTPUT_DIR/entry.txt (falling
+back to /output/entry.txt when the variable is unset), UTF-8, 1-600 chars.
 Standard library only; deterministic output.
 """
 
@@ -20,8 +21,11 @@ ENTRY = (
 
 
 def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    # Grader sets MAKEFUN_OUTPUT_DIR to its own output directory; honor it,
+    # falling back to /output when the variable is unset (local runs).
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(ENTRY)
 
 
