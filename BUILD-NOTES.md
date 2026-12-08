@@ -62,4 +62,15 @@ a valid output.
 
 ## Kit check
 
-`node cli/makefun.mjs check --worktree` dari dalam kit — hasil: (diisi setelah push).
+`node cli/makefun.mjs check --kit . --repo <entry> --worktree` (8 Des 07:41 WIB):
+4 passed, 1 failed, 14 skipped, 5 checked at submission.
+- pass: competition_open, snapshot (5 files, 10.662 byte), license_osi (MIT),
+  entrypoint (main.py → python3.13).
+- FAIL (expected, urusan parent): transcripts_present — bundle belum dibuat
+  (parent yang bundle + submit).
+- At submission (site yang verifikasi saat submit): repo_public (repo sudah
+  publik), repo_owner (owner savanastigmata-sys ATAU .makefun/owner.json —
+  parent verifikasi linkage akun), repo_created_after_open (repo dibuat
+  00:13:44Z > buka 00:05:00Z), commit_in_repo (HEAD sudah di-push),
+  duplicate_snapshot (file orisinal).
+- HEAD commit: e381c80c3754bf662630f44add432b5f71bb2df7 (parent c4d24519a3c3).
