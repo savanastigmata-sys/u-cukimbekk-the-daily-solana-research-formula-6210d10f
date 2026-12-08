@@ -1,4 +1,4 @@
-"""The Daily Solana Research Formula — entry writer (v1 skeleton).
+"""The Daily Solana Research Formula — entry writer.
 
 Writes one practical AI workflow formula for automating daily Solana
 market research and alerting to /output/entry.txt (UTF-8, 1-600 chars).
